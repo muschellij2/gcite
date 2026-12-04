@@ -61,14 +61,24 @@ gcite_citation_page.xml_document = function(doc, title = NULL,
 #' @export
 gcite_citation_page.character = function(doc, title = NULL, 
                                          force = FALSE, ...) {
-  res = httr::GET(url = doc, ...)
+  res = gcite_GET(doc, ...)
   if (force) {
     if (httr::status_code(res) > 300) {
       warn_for_status(res)
       return(NULL)
     }
+    blocked = tryCatch(
+      check_google_block(res, url = doc),
+      error = function(e) {
+        warning(conditionMessage(e), call. = FALSE)
+        NULL
+      })
+    if (is.null(blocked)) {
+      return(NULL)
+    }
   } else {
     stop_for_status(res)
+    check_google_block(res, url = doc)
   }
   doc = httr::content(res)
   gcite_citation_page(doc, title = title)

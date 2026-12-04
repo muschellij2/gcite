@@ -24,8 +24,9 @@ gcite_main_graph.xml_document = function(citations, ...) {
 #' @rdname gcite_main_graph
 #' @export
 gcite_main_graph.character = function(citations, ...) {
-  res = httr::GET(url = citations, ...)
+  res = gcite_GET(citations, ...)
   stop_for_status(res)
+  check_google_block(res, url = citations)
   citations = httr::content(res)
   gcite_main_graph(citations)
 }

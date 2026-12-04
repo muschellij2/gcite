@@ -29,8 +29,9 @@ program return \code{NULL}, passed to \code{\link{gcite_citation_page}}}
 
 \item{read_citations}{Should all citation pages be read?}
 
-\item{sleeptime}{time in seconds between http requests, 
-to avoid Google Scholar rate limit}
+\item{sleeptime}{time in seconds between http requests (pages of
+papers and citation pages), to avoid the Google Scholar rate limit
+(HTTP 429)}
 
 \item{...}{Additional arguments passed to \code{\link[httr]{GET}}}
 }

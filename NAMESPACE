@@ -45,31 +45,38 @@ export(gcite_wordcloud_spec)
 export(is_cran)
 export(is_travis)
 export(paper_cloud)
+export(set_cookies_txt)
 export(title_cloud)
 export(title_word_frequency)
 importFrom(graphics,par)
-importFrom(httr,GET)
-importFrom(httr,build_url)
-importFrom(httr,content)
-importFrom(httr,parse_url)
-importFrom(httr,set_cookies)
-importFrom(httr,status_code)
-importFrom(httr,stop_for_status)
-importFrom(httr,warn_for_status)
-importFrom(rvest,html_attr)
-importFrom(rvest,html_node)
-importFrom(rvest,html_nodes)
-importFrom(rvest,html_table)
-importFrom(rvest,html_text)
+importFrom(httr,
+  GET,
+  build_url,
+  content,
+  parse_url,
+  set_cookies,
+  status_code,
+  stop_for_status,
+  warn_for_status
+)
+importFrom(rvest,
+  html_attr,
+  html_node,
+  html_nodes,
+  html_table,
+  html_text
+)
 importFrom(stats,reshape)
-importFrom(tm,Corpus)
-importFrom(tm,TermDocumentMatrix)
-importFrom(tm,VectorSource)
-importFrom(tm,content_transformer)
-importFrom(tm,removePunctuation)
-importFrom(tm,removeWords)
-importFrom(tm,stopwords)
-importFrom(tm,tm_map)
+importFrom(tm,
+  Corpus,
+  TermDocumentMatrix,
+  VectorSource,
+  content_transformer,
+  removePunctuation,
+  removeWords,
+  stopwords,
+  tm_map
+)
 importFrom(utils,menu)
 importFrom(wordcloud,wordcloud)
 importFrom(xml2,as_list)
