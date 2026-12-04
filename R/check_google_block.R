@@ -26,7 +26,7 @@ check_google_block = function(res, url = res$url) {
       "\nGoogle may require you to be signed in, or may be rate-limiting ",
       "your IP.  Try again later, or export your browser cookies for ",
       "google.com (Netscape cookies.txt format) and pass them through ",
-      "`...`, e.g. gcite_username(author, set_cookies_txt('cookies.txt'))",
+      "`...` as `config`, e.g.\n  gcite_username(author, config = set_cookies_txt('cookies.txt'))",
       call. = FALSE
     )
   }

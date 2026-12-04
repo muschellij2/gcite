@@ -17,7 +17,9 @@ gcite_username(author, verbose = TRUE, ask = TRUE, secure = TRUE, ...)
 
 \item{...}{arguments passed to \code{\link[httr]{GET}}, such as
 cookies from \code{\link{set_cookies_txt}} if Google requires you to be
-signed in}
+signed in.  Name it \code{config}, e.g.
+\code{config = set_cookies_txt("cookies.txt")}, so it is not matched to
+another argument by position}
 }
 \value{
 A character vector of the username of the author

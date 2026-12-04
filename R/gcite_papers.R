@@ -42,7 +42,7 @@ gcite_papers.xml_document = function(doc, ...) {
 #' @rdname gcite_papers
 #' @export
 gcite_papers.character = function(doc, ...) {
-  res = httr::GET(url = doc, ...)
+  res = gcite_GET(doc, ...)
   stop_for_status(res)
   check_google_block(res, url = doc)
   doc = httr::content(res)

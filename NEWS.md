@@ -6,6 +6,9 @@
   author search to a sign-in or CAPTCHA page, instead of "No names found".
 * Exported `set_cookies_txt`, which now keeps `.google.com` sign-in cookies
   (including `#HttpOnly_` entries), so cookies can be passed through `...`.
+* When cookies are passed, requests use a fresh `httr` handle so stale
+  signed-out cookies from earlier requests are not also sent.  Pass cookies
+  named, e.g. `gcite_username(author, config = set_cookies_txt("cookies.txt"))`.
 
 # gcite 0.10.0
 

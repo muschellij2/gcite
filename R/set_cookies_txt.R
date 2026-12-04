@@ -22,7 +22,10 @@
 #' @examples
 #' \dontrun{
 #' cookies = set_cookies_txt("cookies.txt")
-#' gcite_username("David Dowdy", cookies)
+#' gcite_username("David Dowdy", config = cookies)
+#' # combine with other httr options using c()
+#' ua = httr::user_agent("Mozilla/5.0")
+#' gcite_username("David Dowdy", config = c(cookies, ua))
 #' }
 set_cookies_txt = function(file, pattern = "google") {
 

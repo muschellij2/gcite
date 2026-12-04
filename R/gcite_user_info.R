@@ -38,7 +38,7 @@ gcite_user_info = function(
   # Getting initial URL
   #############################################  
   url = gcite_url(url, pagesize = pagesize, cstart = 0)
-  res = httr::GET(url = url, ...)
+  res = gcite_GET(url, ...)
   stop_for_status(res)
   check_google_block(res, url = url)
   doc = httr::content(res)
