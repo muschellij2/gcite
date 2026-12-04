@@ -9,6 +9,9 @@
 * When cookies are passed, requests use a fresh `httr` handle so stale
   signed-out cookies from earlier requests are not also sent.  Pass cookies
   named, e.g. `gcite_username(author, config = set_cookies_txt("cookies.txt"))`.
+* `gcite_user_info` paging now stops on a short, empty, or repeated page,
+  is capped at 50 pages, waits `sleeptime` between pages, and no longer
+  skips paper 101 (off-by-one in `cstart`).
 
 # gcite 0.10.0
 

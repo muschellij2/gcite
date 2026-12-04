@@ -7,8 +7,9 @@
 #' @param force If passing a URL and there is a failure, should the 
 #' program return \code{NULL}, passed to \code{\link{gcite_citation_page}}
 #' @param read_citations Should all citation pages be read?
-#' @param sleeptime time in seconds between http requests, 
-#' to avoid Google Scholar rate limit 
+#' @param sleeptime time in seconds between http requests (pages of
+#' papers and citation pages), to avoid the Google Scholar rate limit
+#' (HTTP 429)
 #' @param ... Additional arguments passed to \code{\link[httr]{GET}}
 #'
 #' @return A list of citations, citation indices, and a 
@@ -62,16 +63,39 @@ gcite_user_info = function(
   if (verbose) {
     message("Getting rest of papers")
   }  
-  cstart = pagesize + 1
-  
   #######################
   # looping over papers
+  # Stop when a page is short (last page), empty, or only repeats papers
+  # already seen, and never request more than max_pages pages, so that
+  # an unexpected response cannot loop until Google rate-limits (HTTP 429)
   all_papers = papers
-  while (!is.null(papers)) {
+  page_n = NROW(papers)
+  cstart = page_n
+  max_pages = 50
+  n_pages = 1
+  # Google returns at most 100 papers per page, so a short first page is all
+  if (page_n < min(pagesize, 100)) {
+    page_n = 0
+  }
+  paper_key = function(x) paste(x$title, x$title_link)
+  while (page_n > 0 && NROW(papers) >= page_n && n_pages < max_pages) {
+    Sys.sleep(sleeptime)
     url = gcite_url(url, pagesize = pagesize, cstart = cstart)
     papers = gcite_papers(url, ...)
-    all_papers = rbind(all_papers, papers)
-    cstart = pagesize + cstart
+    if (NROW(papers) == 0) {
+      break
+    }
+    new_papers = !paper_key(papers) %in% paper_key(all_papers)
+    if (!any(new_papers)) {
+      break
+    }
+    all_papers = rbind(all_papers, papers[new_papers, , drop = FALSE])
+    cstart = cstart + NROW(papers)
+    n_pages = n_pages + 1
+  }
+  if (n_pages >= max_pages) {
+    warning("Stopped after ", max_pages, " pages of papers; ",
+            "results may be incomplete")
   }
   
   paper_df = NULL
