@@ -32,6 +32,7 @@ gcite_graph.xml_document = function(citations, ...) {
 gcite_graph.character = function(citations, ...) {
   res = httr::GET(url = citations, ...)
   stop_for_status(res)
+  check_google_block(res, url = citations)
   citations = httr::content(res)
   gcite_graph(citations)
 }

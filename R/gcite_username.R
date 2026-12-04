@@ -5,8 +5,10 @@
 #' @param verbose Verbose diagnostic printing
 #' @param ask If multiple authors are found, should a menu be given
 #' @param secure use https vs. http
-#' @param ... arguments passed to \code{\link[httr]{GET}}
-#' 
+#' @param ... arguments passed to \code{\link[httr]{GET}}, such as
+#' cookies from \code{\link{set_cookies_txt}} if Google requires you to be
+#' signed in
+#'
 #' @return A character vector of the username of the author
 #' @examples
 #' if (!is_travis() & !is_cran()) {
@@ -33,6 +35,7 @@ gcite_username <- function(
   
   res = httr::GET(url = url, ...)
   httr::stop_for_status(res)
+  check_google_block(res, url = url)
   doc = httr::content(res)
   
   

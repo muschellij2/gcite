@@ -20,10 +20,10 @@ Imports:
     wordcloud,
     tm,
     graphics
-RoxygenNote: 7.3.2
 Encoding: UTF-8
 Suggests: 
     covr,
     testthat,
     spelling
 Language: en-US
+Config/roxygen2/version: 8.1.1

@@ -40,6 +40,7 @@ gcite_user_info = function(
   url = gcite_url(url, pagesize = pagesize, cstart = 0)
   res = httr::GET(url = url, ...)
   stop_for_status(res)
+  check_google_block(res, url = url)
   doc = httr::content(res)
   
   if (verbose) {

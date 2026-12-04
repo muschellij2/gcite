@@ -44,6 +44,7 @@ gcite_papers.xml_document = function(doc, ...) {
 gcite_papers.character = function(doc, ...) {
   res = httr::GET(url = doc, ...)
   stop_for_status(res)
+  check_google_block(res, url = doc)
   doc = httr::content(res)
   gcite_papers(doc)
 }

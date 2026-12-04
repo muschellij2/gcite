@@ -2,6 +2,10 @@
 
 * Fixing the `gcite_username` fails with new Google HTML (again).
 * Fixing the \link issues with packages.
+* `gcite_username` now gives an informative error when Google redirects the
+  author search to a sign-in or CAPTCHA page, instead of "No names found".
+* Exported `set_cookies_txt`, which now keeps `.google.com` sign-in cookies
+  (including `#HttpOnly_` entries), so cookies can be passed through `...`.
 
 # gcite 0.10.0
 

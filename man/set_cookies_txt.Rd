@@ -4,20 +4,35 @@
 \alias{set_cookies_txt}
 \title{Set Cookies from Text file}
 \usage{
-set_cookies_txt(file)
+set_cookies_txt(file, pattern = "google")
 }
 \arguments{
 \item{file}{tab-delimited text file of cookies, to be read in using
 \code{\link[base]{readLines}}.  Comments should start the line with the pound
-symbol}
+symbol.  Lines starting with \code{#HttpOnly_} are treated as cookies,
+not comments.}
+
+\item{pattern}{regular expression of cookie domains to keep.}
 }
 \value{
-Either \code{NULL} if no domains contain the word \code{"scholar"},
+Either \code{NULL} if no domains match \code{pattern},
 or an object of class \code{request} from \code{\link[httr]{set_cookies}}
 }
 \description{
-Set Cookies from Text file
+Reads a Netscape-format \code{cookies.txt} file (as exported
+by browser extensions such as "Get cookies.txt") and returns cookies that
+can be passed to \code{\link[httr]{GET}}, e.g. through the \code{...}
+argument of \code{\link{gcite_username}}.  This is useful when Google
+Scholar redirects requests to a sign-in or CAPTCHA page.
 }
 \note{
-This function searches for domains that contain the word \code{"scholar"}
+By default, this function keeps cookies whose domain contains
+\code{"google"}, which includes the sign-in cookies set on
+\code{.google.com} as well as \code{scholar.google.com} cookies.
+}
+\examples{
+\dontrun{
+cookies = set_cookies_txt("cookies.txt")
+gcite_username("David Dowdy", cookies)
+}
 }
